@@ -1,7 +1,6 @@
-from fastapi.testclient import TestClient
-
 from app.main import create_app
 from app.shared.exceptions import BusinessRuleError, ConflictError, NotFoundError
+from fastapi.testclient import TestClient
 
 
 def _client_raising(error: Exception) -> TestClient:
