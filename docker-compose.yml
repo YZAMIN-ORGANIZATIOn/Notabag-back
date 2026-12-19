@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: devolucoes
+      POSTGRES_PASSWORD: devolucoes
+      POSTGRES_DB: devolucoes
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devolucoes -d devolucoes"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      PROJECT_NAME: "Sistema de Controle de Devoluções"
+      API_PREFIX: /api/v1
+      DATABASE_URL: postgresql+psycopg://devolucoes:devolucoes@postgres:5432/devolucoes
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
