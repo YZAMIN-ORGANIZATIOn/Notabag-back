@@ -2,8 +2,12 @@ from logging.config import fileConfig
 
 from alembic import context
 from app.core.config import get_settings
+from app.db import all_models as _all_models
 from app.db.base import Base
 from sqlalchemy import engine_from_config, pool
+
+# Garante que os 5 models fiquem registrados no metadata do Alembic.
+_ = _all_models
 
 config = context.config
 
