@@ -7,9 +7,8 @@ os.environ["DATABASE_URL"] = (
 )
 
 import pytest
-from fastapi.testclient import TestClient
-
 from app.core.config import get_settings
+from fastapi.testclient import TestClient
 
 get_settings.cache_clear()
 
