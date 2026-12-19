@@ -1,15 +1,38 @@
+# Virtual environments
 .venv/
 venv/
+ENV/
+env/
+
+# Bytecode and caches
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
-.mypy_cache/
 .ruff_cache/
+.mypy_cache/
+.cache/
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+
+# Packaging
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environment files
 .env
 .env.*
 !.env.example
+
+# IDEs
 .idea/
 .vscode/
-*.egg-info/
-dist/
-build/
+*.swp
+*.swo
