@@ -68,6 +68,55 @@ class HistoricoRepository:
             Decimal(totais.soma_valores),
         )
 
+    def listar_todos(
+        self,
+        *,
+        inicio: date | None,
+        fim: date | None,
+        id_loja: str | None,
+    ) -> tuple[list[dict], int, int, Decimal]:
+        where, params = self._filtros(inicio, fim, id_loja)
+        totais = self.db.execute(
+            text(
+                f"""
+                SELECT
+                    COUNT(*) AS total_lancamentos,
+                    COALESCE(SUM(qtd_notas), 0) AS total_notas,
+                    COALESCE(SUM(valor_total), 0) AS soma_valores
+                FROM vw_historico
+                {where}
+                """
+            ),
+            params,
+        ).one()
+        itens = self.db.execute(
+            text(
+                f"""
+                SELECT
+                    id_lancamento,
+                    loja,
+                    filial,
+                    nota_inicial,
+                    nota_final,
+                    qtd_notas,
+                    data_devolucao,
+                    valor_total,
+                    cadastrado_por,
+                    cadastrado_em
+                FROM vw_historico
+                {where}
+                ORDER BY data_devolucao DESC, id_lancamento DESC
+                """
+            ),
+            params,
+        ).mappings()
+        return (
+            [dict(item) for item in itens],
+            int(totais.total_lancamentos),
+            int(totais.total_notas),
+            Decimal(totais.soma_valores),
+        )
+
     def _filtros(
         self,
         inicio: date | None,
