@@ -3,7 +3,12 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.modules.lancamentos.schemas import LancamentoCreate, LancamentoOut
+from app.modules.lancamentos.schemas import (
+    ConferenciaOut,
+    LancamentoConferir,
+    LancamentoCreate,
+    LancamentoOut,
+)
 from app.modules.lancamentos.service import LancamentoService
 from app.shared.dependencies import UsuarioAtual, get_db
 
@@ -17,6 +22,14 @@ def get_lancamento_service(
 
 
 LancamentoServiceDep = Annotated[LancamentoService, Depends(get_lancamento_service)]
+
+
+@router.post("/conferir", response_model=ConferenciaOut)
+def conferir_lancamento(
+    dados: LancamentoConferir,
+    service: LancamentoServiceDep,
+) -> ConferenciaOut:
+    return service.conferir(dados)
 
 
 @router.post("", response_model=LancamentoOut, status_code=201)

@@ -2,7 +2,7 @@ from fastapi import Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.modules.lancamentos.schemas import NOTA_FINAL_MENOR
+from app.modules.lancamentos.schemas import NOTA_FINAL_MENOR, ConferenciaOut
 
 MENSAGENS_PADRAO = {
     "missing": "Este campo é obrigatório.",
@@ -30,9 +30,17 @@ def _mensagem(erro: dict) -> str:
     return MENSAGENS_PADRAO.get(str(erro.get("type", "")), mensagem)
 
 
+def erros_por_campo(exc: RequestValidationError) -> dict[str, str]:
+    return {_campo(erro): _mensagem(erro) for erro in exc.errors()}
+
+
 async def validation_error_handler(
-    _request: Request, exc: RequestValidationError
+    request: Request, exc: RequestValidationError
 ) -> JSONResponse:
+    if request.url.path.endswith("/lancamentos/conferir"):
+        corpo = ConferenciaOut(ok=False, erros=erros_por_campo(exc))
+        return JSONResponse(status_code=200, content=corpo.model_dump())
+
     detalhe = [
         {"campo": _campo(erro), "mensagem": _mensagem(erro)} for erro in exc.errors()
     ]

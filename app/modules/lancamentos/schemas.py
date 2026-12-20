@@ -3,7 +3,7 @@ from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from typing import Self
 
-from pydantic import BaseModel, field_validator, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 FILIAL_INVALIDA = "A filial precisa ter 6 letras maiúsculas ou números."
 NOTA_INICIAL_INVALIDA = "A nota inicial precisa ser maior que zero."
@@ -39,6 +39,11 @@ def converter_valor_br(valor: object) -> Decimal:
     if numero <= 0:
         raise ValueError(VALOR_NAO_POSITIVO)
     return numero.quantize(Decimal("0.01"))
+
+
+def formatar_valor_br(valor: Decimal) -> str:
+    texto = f"{valor:,.2f}"
+    return "R$ " + texto.replace(",", "X").replace(".", ",").replace("X", ".")
 
 
 class LancamentoCreate(BaseModel):
@@ -87,6 +92,17 @@ class LancamentoCreate(BaseModel):
         if self.nota_final < self.nota_inicial:
             raise ValueError(NOTA_FINAL_MENOR)
         return self
+
+
+class LancamentoConferir(LancamentoCreate):
+    id_lancamento: int | None = None
+
+
+class ConferenciaOut(BaseModel):
+    ok: bool
+    qtd_notas: int | None = None
+    frase: str | None = None
+    erros: dict[str, str] = Field(default_factory=dict)
 
 
 class LancamentoOut(BaseModel):
