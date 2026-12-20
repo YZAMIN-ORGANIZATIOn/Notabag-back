@@ -20,6 +20,8 @@ docker compose up --build
 
 O container da API executa `alembic upgrade head` antes do Uvicorn. O Postgres só libera a API depois do healthcheck.
 
+O módulo de histórico consulta a view `vw_historico`. Essa view precisa existir no banco: ela é criada pela migration do Alembic. Sem `alembic upgrade head`, `GET /api/v1/historico` não funciona.
+
 ## Configuração
 
 Copie o exemplo e ajuste se for rodar a API na máquina, fora do Compose:
