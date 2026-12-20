@@ -27,6 +27,7 @@ def _seed_base(session: Session) -> int:
             INSERT INTO filial (codigo, nome) VALUES
                 (:manaira, '359.S. MANAIRA SHOP - PB'),
                 (:mangabeira, '373.S. MANGABEIRA - PB')
+            ON CONFLICT (codigo) DO NOTHING
             """
         ),
         {"manaira": MANAIRA, "mangabeira": MANGABEIRA},

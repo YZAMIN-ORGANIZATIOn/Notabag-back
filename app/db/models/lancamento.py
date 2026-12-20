@@ -43,7 +43,11 @@ class Lancamento(Base):
     )
     codigo_filial: Mapped[str] = mapped_column(
         String(6),
-        ForeignKey("filial.codigo", name="fk_lancamento_filial"),
+        ForeignKey(
+            "filial.codigo",
+            name="fk_lancamento_filial",
+            onupdate="CASCADE",
+        ),
         nullable=False,
     )
     data_devolucao: Mapped[date] = mapped_column(Date, nullable=False)
