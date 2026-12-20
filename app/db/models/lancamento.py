@@ -13,7 +13,9 @@ from sqlalchemy import (
     String,
     false,
     func,
+    text,
 )
+from sqlalchemy.dialects.postgresql import ExcludeConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -27,6 +29,13 @@ class Lancamento(Base):
             name="ck_lancamento_notas",
         ),
         CheckConstraint("valor_total > 0", name="ck_lancamento_valor"),
+        ExcludeConstraint(
+            ("codigo_filial", "="),
+            (text("int4range(nota_inicial, nota_final, '[]')"), "&&"),
+            name="ex_lancamento_sobreposto",
+            using="gist",
+            where=text("NOT excluido"),
+        ),
     )
 
     id_lancamento: Mapped[int] = mapped_column(

@@ -81,13 +81,16 @@ uvicorn app.main:app --reload
 
 ## Testes e lint
 
+Suba o PostgreSQL de teste na porta `5433` e rode a suíte:
+
 ```bash
+docker compose -f docker-compose.test.yml up -d
 pytest
 ruff check .
 ruff format --check .
 ```
 
-Os testes atuais não precisam de um banco real. Se um teste novo precisar de PostgreSQL, use serviço local ou o `services` do GitHub Actions, com variáveis de teste. Nunca use credencial real.
+Os testes usam o banco `devolucoes_test` descrito em `.env.test`. Nunca use credencial real.
 
 ## Pre-commit
 

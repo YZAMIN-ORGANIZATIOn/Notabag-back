@@ -58,7 +58,23 @@ Erros de aplicação respondem `{"detail": "..."}` com 404 (`NotFoundError`), 40
 
 ## Testes
 
+Os testes rodam contra um PostgreSQL 16 de verdade, em porta separada (`5433`), porque `EXCLUDE`, `int4range` e `CHECK` com regex não existem no SQLite.
+
+Suba o banco de teste (não usa o Postgres de desenvolvimento da porta `5432`):
+
+```bash
+docker compose -f docker-compose.test.yml up -d
+```
+
+Instale as dependências e rode o pytest. No início da sessão o Alembic aplica as migrations nesse banco; cada teste usa uma transação com rollback no final.
+
 ```bash
 pip install -e ".[dev]"
 pytest
+```
+
+A conexão de teste está em `.env.test` (`localhost:5433`, banco `devolucoes_test`). Para encerrar:
+
+```bash
+docker compose -f docker-compose.test.yml down
 ```
