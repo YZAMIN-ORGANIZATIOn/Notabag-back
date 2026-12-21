@@ -17,6 +17,8 @@ docker compose up --build
 - Saúde: http://localhost:8000/health → `{"status":"ok"}`
 - Documentação: http://localhost:8000/docs
 - Postgres: `localhost:5432` (banco `devolucoes`)
+- Front em desenvolvimento: http://localhost:4200 (depois de `npm start` em `frontend/`)
+- Front em produção: http://localhost:8000/#/cadastrar (depois de `npm run build` em `frontend/`)
 
 O container da API executa `alembic upgrade head` antes do Uvicorn. O Postgres só libera a API depois do healthcheck.
 

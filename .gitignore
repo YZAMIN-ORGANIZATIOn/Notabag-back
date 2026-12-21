@@ -26,6 +26,9 @@ coverage.xml
 dist/
 build/
 
+# Front-end Angular gerado pelo build
+app/static/
+
 # Environment files
 .env
 .env.*
